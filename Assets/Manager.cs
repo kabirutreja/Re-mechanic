@@ -6,42 +6,126 @@ using TMPro;
 
 public class Manager : MonoBehaviour
 {
-    //Change the local point of totals
+    public static Manager instance;
     public TMP_Text clicksTotal;
-    float TotalClicks;
-    bool Store = false;
+    public TMP_Text cpsText;
     public GameObject storego;
+    public GameObject gamego;
+    public Button upgradeButton;
+    public TMP_Text upgradeCostText;
+    [Header("Upgrade Settings")]
+    public float baseCost = 10f;
+    public float costMultiplier = 1.15f;
+    public float baseCPSGain = 1f;
+    public float diminishingFactor = 0.1f; 
+
+    float totalClicks;
+    float clickspersecond = 0f;
+    int upgradeLevel = 0;
+    float upgradeCost;
+    bool Store = false;
+    void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+    }
     void Start()
     {
-        // Loads the saved value, or defaults to 0 if it's the player's first time
-        TotalClicks = PlayerPrefs.GetFloat("SavedCookies", 0f);
-        clicksTotal.text = TotalClicks.ToString("0");
+        totalClicks = PlayerPrefs.GetFloat("SavedCookies", 0f);
+        clickspersecond = PlayerPrefs.GetFloat("CPS", 0f);
+        upgradeLevel = PlayerPrefs.GetInt("UpgradeLevel", 0);
+        //upgradeCost = PlayerPrefs.GetFloat("UpgradeCost", 10f);
+        CalculateCost();
+        storego.SetActive(false);
+        gamego.SetActive(true);
+        UI();
+        //Reset();
     }
-    // Start is called before the first frame update
+    void Reset()
+    {
+        
+            PlayerPrefs.DeleteAll();
+            totalClicks = 0f;
+            clickspersecond = 0f;
+            upgradeLevel = 0;
+            CalculateCost();
+            UI();
+        
+    }
+    //skills node
+    public bool CanAfford(float amount)
+    {
+        return totalClicks >= amount;
+    }
+    public void SpendClicks(float amount)
+    {
+        
+            totalClicks -= amount;
+            UI();
+            SaveGame();
+        
+    }
     public void AddClicks()
     {
-        TotalClicks++;
-        clicksTotal.text = TotalClicks.ToString("0");
-        PlayerPrefs.SetFloat("SavedCookies", TotalClicks);
-        PlayerPrefs.Save();
+        totalClicks++;
+        //clicksTotal.text = totalClicks.ToString("0");
+        UI();
+        SaveGame();
     }
 
     // Update is called once per frame
+    public void UpgradeClickAuto()
+    {
+        if (totalClicks >= upgradeCost)
+        {
+            totalClicks -= upgradeCost;
+            
+            float cpsToAdd = baseCPSGain/(1f + upgradeLevel * diminishingFactor);
+            clickspersecond += cpsToAdd;
+            upgradeLevel++;
+            CalculateCost();
+            UI();
+            SaveGame();
+        }
+    }
+    private void CalculateCost()
+    {
+        upgradeCost = Mathf.Round(baseCost * Mathf.Pow(costMultiplier, upgradeLevel));
+    }
     void Update()
     {
-        if (Input.GetKeyDown("s"))
+        if(clickspersecond > 0f)
         {
-            if (Store)
-            {
-                storego.SetActive(true);
-                Store = false;
-            }
-            else
-            {
-                storego.SetActive(false);
-                Store = true;
-            }
-
+            totalClicks += clickspersecond * Time.deltaTime;
+            UI();
         }
+        if(Input.GetKeyDown(KeyCode.S))
+        {
+            Store = !Store;
+            storego.SetActive(Store);
+            gamego.SetActive(!Store);
+        }
+    }
+    private void UI()
+    {
+        clicksTotal.text = Mathf.FloorToInt(totalClicks).ToString();
+        cpsText.text = clickspersecond.ToString("0.0") + " C/S";
+        float nextCPSGain = baseCPSGain / (1f + upgradeLevel * diminishingFactor);
+        upgradeCostText.text = $"Cost: {upgradeCost:0} (+{nextCPSGain:0.00} C/S)";
+        upgradeButton.interactable = (totalClicks >= upgradeCost);
+    }
+    private void SaveGame()
+    {
+        PlayerPrefs.SetFloat("SavedCookies", totalClicks);
+        PlayerPrefs.SetFloat("CPS", clickspersecond);
+        PlayerPrefs.SetInt("UpgradeLevel", upgradeLevel);
+        //PlayerPrefs.SetFloat("UpgradeCost", upgradeCost);
+        PlayerPrefs.Save();
+    }
+    private void OnApplicationQuit()
+    {
+        SaveGame();
     }
 }
