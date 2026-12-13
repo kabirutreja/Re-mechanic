@@ -67,6 +67,7 @@ public class Manager : MonoBehaviour
     {
         
             totalClicks -= amount;
+            PlayerPrefs.SetFloat("SavedCookies", totalClicks);
             UI();
             SaveGame();
         
@@ -77,6 +78,7 @@ public class Manager : MonoBehaviour
         //clicksTotal.text = totalClicks.ToString("0");
         UI();
         SaveGame();
+        PlayerPrefs.SetFloat("SavedCookies", totalClicks);
     }
 
     // Update is called once per frame
@@ -85,7 +87,8 @@ public class Manager : MonoBehaviour
         if (totalClicks >= upgradeCost)
         {
             totalClicks -= upgradeCost;
-            
+            PlayerPrefs.SetFloat("SavedCookies", totalClicks);
+
             float cpsToAdd = baseCPSGain/(1f + upgradeLevel * diminishingFactor);
             clickspersecond += cpsToAdd;
             upgradeLevel++;
@@ -103,6 +106,7 @@ public class Manager : MonoBehaviour
         if(clickspersecond > 0f)
         {
             totalClicks += clickspersecond * Time.deltaTime;
+            PlayerPrefs.SetFloat("SavedCookies", totalClicks);
             UI();
         }
         if(Input.GetKeyDown(KeyCode.J))
