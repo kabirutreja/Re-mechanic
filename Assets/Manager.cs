@@ -109,7 +109,7 @@ public class Manager : MonoBehaviour
             PlayerPrefs.SetFloat("SavedCookies", totalClicks);
             UI();
         }
-        if(Input.GetKeyDown(KeyCode.J))
+        if(Input.GetKeyDown(KeyCode.S))
         {
             if(!changing)
             {
@@ -143,7 +143,7 @@ public class Manager : MonoBehaviour
         clicksTotal.text = Mathf.FloorToInt(totalClicks).ToString();
         cpsText.text = clickspersecond.ToString("0.0") + " C/S";
         float nextCPSGain = baseCPSGain / (1f + upgradeLevel * diminishingFactor);
-        upgradeCostText.text = $"Cost: {upgradeCost:0} (+{nextCPSGain:0.00} C/S)";
+        upgradeCostText.text = $"Cost: {upgradeCost:0}\n (+{nextCPSGain:0.00} C/S)";
         upgradeButton.interactable = (totalClicks >= upgradeCost);
     }
     private void SaveGame()
