@@ -6,7 +6,10 @@ using TMPro;
 
 public class Manager : MonoBehaviour
 {
+    
+    
     public static Manager instance;
+    bool changing = false;
     public TMP_Text clicksTotal;
     public TMP_Text cpsText;
     public GameObject storego;
@@ -18,6 +21,7 @@ public class Manager : MonoBehaviour
     public float costMultiplier = 1.15f;
     public float baseCPSGain = 1f;
     public float diminishingFactor = 0.1f; 
+    public Animator shorttrans;
 
     float totalClicks;
     float clickspersecond = 0f;
@@ -101,12 +105,34 @@ public class Manager : MonoBehaviour
             totalClicks += clickspersecond * Time.deltaTime;
             UI();
         }
-        if(Input.GetKeyDown(KeyCode.S))
+        if(Input.GetKeyDown(KeyCode.J))
         {
-            Store = !Store;
+            if(!changing)
+            {
+                StartCoroutine(LoadLevel());
+            }
+        }
+    }
+    public void Juiceify()
+    {
+        if(!changing)
+        {
+            StartCoroutine(LoadLevel());
+        }
+        
+    }
+    IEnumerator LoadLevel()
+    {
+        changing = true;
+        shorttrans.SetTrigger("end");
+        yield return new WaitForSeconds(1f);
+        
+        Store = !Store;
             storego.SetActive(Store);
             gamego.SetActive(!Store);
-        }
+            yield return new WaitForSeconds(1f);
+            changing = false;
+        
     }
     private void UI()
     {
