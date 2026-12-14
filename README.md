@@ -17,12 +17,16 @@ Made by Kabir for the terra ysws.
 
 
 
-<img width="768" height="322" alt="07 12 2026_00 05 18_REC" src="https://github.com/user-attachments/assets/7b3032b6-51d5-4c5b-a94b-fdb7f53b3aac" />
+<img width="574" height="320" alt="14 12 2026_07 53 17_REC" src="https://github.com/user-attachments/assets/f61ae80d-ce62-43b0-8b8a-1eca7a00f1c6" />
+<img width="582" height="322" alt="14 12 2026_07 52 32_REC" src="https://github.com/user-attachments/assets/fa5925a4-4d07-4c0f-824a-1ecde1f49afd" />
+<img width="595" height="326" alt="14 12 2026_03 29 03_REC" src="https://github.com/user-attachments/assets/ec0470ee-7ef9-42ae-a77f-03291ebf4f61" />
 
-<img width="687" height="386" alt="07 12 2026_07 17 14_REC" src="https://github.com/user-attachments/assets/3a2a0479-b3bc-476d-a81c-d9090bbb0fd8" />
 
 ## For reviewer
 Press play on the game, and then you can open or close the shop by pressing 's'. Also you can increase your cookie per sec to get more cookies without doing anything. and then about the  upgrade graph. You can drag it by pressing 'LMB' and dragging around, also I know that you can't purchase the center node and that is a bug that will be fixed in the next update but you can purchase other nodes and also after buying the node connected to the center node, yoou'll notice that nodes to it up and down shows up and you can purchase them too.. That's all for this ship:)
+
+## Updates
+This game is updated from the og one and now you can purchase 4 of the design elements and also it looks cool now :)
 
 
 
