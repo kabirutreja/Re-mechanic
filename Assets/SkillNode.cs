@@ -66,7 +66,7 @@ public class SkillNode : MonoBehaviour
             Manager.instance.SpendClicks(unlockCost);
             isUnlocked = true;
             ApplyUnlocked();
-            onNodeUnlocked.Invoke();
+            //onNodeUnlocked.Invoke();
             PlayerPrefs.SetInt("Node_" + nodeID, 1);
             PlayerPrefs.Save();
         }
@@ -84,6 +84,7 @@ public class SkillNode : MonoBehaviour
         }
         nodeButton.interactable = false;
         costText.gameObject.SetActive(false);
+        onNodeUnlocked.Invoke();
     }
     private void ApplyLocked()
     {
