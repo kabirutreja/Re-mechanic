@@ -18,6 +18,7 @@ public class nodes : MonoBehaviour
     [SerializeField] private PostProcessVolume postProcessVolume;
     private Vignette vignette;
     public GameObject cross;
+    public GameObject ring;
     void Start()
     {
         if (postProcessVolume != null)
@@ -46,5 +47,9 @@ public class nodes : MonoBehaviour
     public void Cross()
     {
         cross.SetActive(true);
+    }
+    public void Ring()
+    {
+        ring.SetActive(true);
     }
 }

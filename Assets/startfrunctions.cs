@@ -8,6 +8,7 @@ public class startfrunctions : MonoBehaviour
     [SerializeField] private PostProcessVolume postProcessVolume;
     private Vignette vignette;
     public GameObject cross;
+    public GameObject ring;
     // Start is called before the first frame update
     void Start()
     {
@@ -25,7 +26,10 @@ public class startfrunctions : MonoBehaviour
             {
                 cross.SetActive(true);
             }
-            
+            if (PlayerPrefs.GetInt("Node_" + "Skill_4", 0) == 1)
+            {
+                ring.SetActive(true);
+            }
     }
 
     // Update is called once per frame

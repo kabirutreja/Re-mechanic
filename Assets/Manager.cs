@@ -28,6 +28,7 @@ public class Manager : MonoBehaviour
     int upgradeLevel = 0;
     float upgradeCost;
     bool Store = false;
+    public ringclick ringclickScript; 
     void Awake()
     {
         if (instance == null)
@@ -74,6 +75,7 @@ public class Manager : MonoBehaviour
     }
     public void AddClicks()
     {
+        ringclickScript.Ring(); 
         totalClicks++;
         //clicksTotal.text = totalClicks.ToString("0");
         UI();
