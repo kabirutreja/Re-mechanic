@@ -17,6 +17,7 @@ public class nodes : MonoBehaviour
     public TMP_Text drag_tree;
     [SerializeField] private PostProcessVolume postProcessVolume;
     private Vignette vignette;
+    public GameObject cross;
     void Start()
     {
         if (postProcessVolume != null)
@@ -41,5 +42,9 @@ public class nodes : MonoBehaviour
     {
         vignette.active = true;  
         vignette.enabled.Override(true);
+    }
+    public void Cross()
+    {
+        cross.SetActive(true);
     }
 }

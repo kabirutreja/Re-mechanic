@@ -7,6 +7,7 @@ public class startfrunctions : MonoBehaviour
 {
     [SerializeField] private PostProcessVolume postProcessVolume;
     private Vignette vignette;
+    public GameObject cross;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,6 +20,10 @@ public class startfrunctions : MonoBehaviour
                //post proceessing vignette
                vignette.active = true;  
         vignette.enabled.Override(true);
+            }
+            if (PlayerPrefs.GetInt("Node_" + "Skill_3", 0) == 1)
+            {
+                cross.SetActive(true);
             }
             
     }
